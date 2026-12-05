@@ -6,6 +6,9 @@ import { logout } from "../redux/slices/authSlice";
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const { user } = useSelector((state) => state.auth);
+  const cartCount = useSelector((state) =>
+    state.cart.items.reduce((sum, i) => sum + i.qty, 0)
+  );
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -39,6 +42,11 @@ const Navbar = () => {
             <li className="nav-item">
               <NavLink className={linkClass} to="/" end onClick={close}>
                 Home
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className={linkClass} to="/cart" onClick={close}>
+                Cart ({cartCount})
               </NavLink>
             </li>
           </ul>
