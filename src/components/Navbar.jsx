@@ -49,6 +49,18 @@ const Navbar = () => {
                 Cart ({cartCount})
               </NavLink>
             </li>
+            {user && (
+              <li className="nav-item">
+                <NavLink className={linkClass} to="/orders" onClick={close}>
+                  Orders
+                </NavLink>
+              </li>
+            )}
+            <li className="nav-item">
+              <NavLink className={linkClass} to="/contact" onClick={close}>
+                Contact
+              </NavLink>
+            </li>
           </ul>
 
           <ul className="navbar-nav ms-auto align-items-md-center">
@@ -58,7 +70,10 @@ const Navbar = () => {
                   <span className="navbar-text me-md-3">Hi, {user.name}</span>
                 </li>
                 <li className="nav-item">
-                  <button className="btn btn-outline-light btn-sm" onClick={handleLogout}>
+                  <button
+                    className="btn btn-outline-light btn-sm"
+                    onClick={handleLogout}
+                  >
                     Logout
                   </button>
                 </li>
