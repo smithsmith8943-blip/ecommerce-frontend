@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ProductCard from "../components/ProductCard";
+import Recommendations from "../components/Recommendations";
 import { fetchProducts, fetchCategories } from "../redux/thunks/productThunks";
 
 const emptyFilters = {
@@ -43,6 +44,8 @@ const Home = () => {
 
   return (
     <div className="container mt-4">
+      <Recommendations />
+
       <h2 className="mb-3">Products</h2>
 
       <div className="row g-2 mb-4">
